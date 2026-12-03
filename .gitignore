@@ -25,3 +25,8 @@ local.properties
 *.keystore
 *.jks
 keystore.properties
+
+# 本机运行日志
+/emulator.*.log
+/server/*.log
+/backend/.local/*.log
