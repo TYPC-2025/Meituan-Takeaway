@@ -1,0 +1,125 @@
+[
+  {
+    "id": 1,
+    "shopName": "美味家常菜（演示）",
+    "welfare": "Tomcat 在线数据",
+    "saleNum": 1288,
+    "distributionCost": 2,
+    "shopPic": "img/shops/home_cooking.png?v=photos1",
+    "shopNotice": "菜品照片仅展示对应品类，具体出品以店铺为准",
+    "time": "30分钟",
+    "offerPrice": 15,
+    "foodList": [
+      {
+        "foodPic": "img/foods/kung_pao_chicken.png?v=photos1",
+        "foodId": 11,
+        "saleNum": 128,
+        "count": 0,
+        "taste": "现点现做",
+        "price": 20,
+        "foodName": "宫保鸡丁套餐"
+      },
+      {
+        "foodPic": "img/foods/tomato_egg.png?v=photos1",
+        "foodId": 12,
+        "saleNum": 128,
+        "count": 0,
+        "taste": "现点现做",
+        "price": 22,
+        "foodName": "番茄鸡蛋套餐"
+      },
+      {
+        "foodPic": "img/foods/beef_rice.png?v=photos1",
+        "foodId": 13,
+        "saleNum": 128,
+        "count": 0,
+        "taste": "现点现做",
+        "price": 24,
+        "foodName": "招牌牛肉饭"
+      }
+    ],
+    "bannerPic": "img/banners/banner_1.png?v=photos1"
+  },
+  {
+    "id": 2,
+    "shopName": "暖心便当（演示）",
+    "welfare": "Tomcat 在线数据",
+    "saleNum": 1288,
+    "distributionCost": 2,
+    "shopPic": "img/shops/lunch_box.png?v=photos1",
+    "shopNotice": "菜品照片仅展示对应品类，具体出品以店铺为准",
+    "time": "30分钟",
+    "offerPrice": 15,
+    "foodList": [
+      {
+        "foodPic": "img/foods/kung_pao_chicken.png?v=photos1",
+        "foodId": 21,
+        "saleNum": 128,
+        "count": 0,
+        "taste": "现点现做",
+        "price": 20,
+        "foodName": "宫保鸡丁套餐"
+      },
+      {
+        "foodPic": "img/foods/tomato_egg.png?v=photos1",
+        "foodId": 22,
+        "saleNum": 128,
+        "count": 0,
+        "taste": "现点现做",
+        "price": 22,
+        "foodName": "番茄鸡蛋套餐"
+      },
+      {
+        "foodPic": "img/foods/beef_rice.png?v=photos1",
+        "foodId": 23,
+        "saleNum": 128,
+        "count": 0,
+        "taste": "现点现做",
+        "price": 24,
+        "foodName": "招牌牛肉饭"
+      }
+    ],
+    "bannerPic": "img/banners/banner_2.png?v=photos1"
+  },
+  {
+    "id": 3,
+    "shopName": "小巷面馆（演示）",
+    "welfare": "Tomcat 在线数据",
+    "saleNum": 1288,
+    "distributionCost": 2,
+    "shopPic": "img/shops/noodle_shop.png?v=photos1",
+    "shopNotice": "菜品照片仅展示对应品类，具体出品以店铺为准",
+    "time": "30分钟",
+    "offerPrice": 15,
+    "foodList": [
+      {
+        "foodPic": "img/foods/kung_pao_chicken.png?v=photos1",
+        "foodId": 31,
+        "saleNum": 128,
+        "count": 0,
+        "taste": "现点现做",
+        "price": 20,
+        "foodName": "宫保鸡丁套餐"
+      },
+      {
+        "foodPic": "img/foods/tomato_egg.png?v=photos1",
+        "foodId": 32,
+        "saleNum": 128,
+        "count": 0,
+        "taste": "现点现做",
+        "price": 22,
+        "foodName": "番茄鸡蛋套餐"
+      },
+      {
+        "foodPic": "img/foods/beef_rice.png?v=photos1",
+        "foodId": 33,
+        "saleNum": 128,
+        "count": 0,
+        "taste": "现点现做",
+        "price": 24,
+        "foodName": "招牌牛肉饭"
+      }
+    ],
+    "bannerPic": "img/banners/banner_3.png?v=photos1"
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "passed": 19,
+  "checks": [
+    "SKU and addon quote totals",
+    "Order snapshots preserve specification and fees",
+    "Cancel releases reservation only once",
+    "Changed price requires fresh confirmation",
+    "Expired quote rejected",
+    "Shop REST rejects immediate ordering",
+    "Shop PAUSED rejects immediate ordering",
+    "Off-shelf product blocked",
+    "Outside opening hours blocked",
+    "Packaging and delivery excluded from discount threshold",
+    "Nonparticipating products excluded from discount",
+    "Exactly 50 gets one nonstacking five-unit discount",
+    "Per-SKU purchase cap enforced",
+    "Sold-out SKU blocked",
+    "Two users race for last unit: exactly one winner",
+    "Race winner cancellation restores one unit",
+    "Expiry releases held stock",
+    "Required option groups enforced",
+    "Same product distinct variants remain two order lines"
+  ]
+}

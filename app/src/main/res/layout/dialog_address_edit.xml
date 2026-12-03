@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="20dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <EditText
+            android:id="@+id/et_contact"
+            style="@style/FoodInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:hint="联系人" />
+
+        <EditText
+            android:id="@+id/et_phone"
+            style="@style/FoodInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:layout_marginTop="10dp"
+            android:hint="11位手机号"
+            android:inputType="phone" />
+
+        <EditText
+            android:id="@+id/et_region"
+            style="@style/FoodInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:layout_marginTop="10dp"
+            android:hint="省市区" />
+
+        <EditText
+            android:id="@+id/et_detail"
+            style="@style/FoodInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:layout_marginTop="10dp"
+            android:hint="街道、小区、楼栋门牌" />
+
+        <EditText
+            android:id="@+id/et_label"
+            style="@style/FoodInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:layout_marginTop="10dp"
+            android:hint="标签：家 / 公司" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="配送坐标（WGS84）；选择地点后仍需填写详细门牌"
+            android:textColor="#857F74"
+            android:textSize="13sp" />
+
+        <EditText
+            android:id="@+id/et_lat"
+            style="@style/FoodInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:layout_marginTop="10dp"
+            android:hint="纬度（可选，-90至90）"
+            android:inputType="numberSigned|numberDecimal" />
+
+        <EditText
+            android:id="@+id/et_lon"
+            style="@style/FoodInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:layout_marginTop="10dp"
+            android:hint="经度（可选，-180至180）"
+            android:inputType="numberSigned|numberDecimal" />
+
+        <Button
+            android:id="@+id/btn_pick_map"
+            style="@style/FoodSecondaryButton"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="10dp"
+            android:text="地图选择地点（演示）" />
+
+        <CheckBox
+            android:id="@+id/check_default"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="默认地址"
+            android:textColor="#292722" />
+    </LinearLayout>
+</ScrollView>

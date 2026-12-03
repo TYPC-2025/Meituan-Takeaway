@@ -1,0 +1,22 @@
+{
+  "passed": 15,
+  "checks": [
+    "Server authentication returns distinct user identities",
+    "User B cannot read or mutate user A addresses",
+    "Order stored with server amount and PENDING_PAYMENT",
+    "Concurrent retries return same order",
+    "MySQL contains exactly one idempotent order",
+    "Same requestId with changed payload rejected",
+    "Client price injection and cross-shop products rejected",
+    "User B cannot access or cancel user A orders",
+    "Historical product and address snapshots unchanged",
+    "New order uses latest DB price",
+    "Cancel is persisted and idempotent",
+    "History filtering and pagination",
+    "Lost HTTP response recovered without duplicate order",
+    "Unpaid order expiry persisted with status log",
+    "History survives logout/login"
+  ],
+  "persistentOrderId": "109",
+  "testedAt": "2026-11-26 21:18:26"
+}

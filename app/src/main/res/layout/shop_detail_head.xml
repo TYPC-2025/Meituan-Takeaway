@@ -33,7 +33,7 @@
                 android:layout_width="15dp"
                 android:layout_height="15dp"
                 android:layout_alignParentLeft="true"
-                android:scaleType="fitXY"
+                android:scaleType="centerCrop"
                 android:src="@drawable/time_icon" />
 
             <TextView
@@ -69,7 +69,7 @@
             android:id="@+id/iv_shop_pic"
             android:layout_width="80dp"
             android:layout_height="80dp"
-            android:scaleType="fitXY" />
+            android:scaleType="centerCrop" />
 
     </androidx.cardview.widget.CardView>
 

@@ -1,0 +1,43 @@
+{
+  "passed": 31,
+  "checks": [
+    "Local demo explicitly labels non-SMS verification",
+    "Phone format and verification purposes validated",
+    "Six-digit random demo code has five-minute lifetime",
+    "Phone send cooldown applies across purposes",
+    "Failed guesses persist despite HTTP errors",
+    "Correct code rejected after five incorrect attempts",
+    "Expired verification code is rejected",
+    "Verified code cannot be used a second time",
+    "Password strength and BCrypt byte limit enforced without consuming ticket",
+    "Verification ticket binds to phone and purpose",
+    "Registration creates phone account",
+    "Registration ticket is one-use",
+    "Duplicate registered phone cannot register again",
+    "Registered phone can log in from two devices",
+    "Password is stored as BCrypt, never plaintext",
+    "Phone uniqueness is protected by a database index",
+    "Self-registration never grants merchant/rider/admin roles",
+    "Unregistered phone cannot reset password",
+    "Reset rejects reuse of current password",
+    "Password reset invalidates old password and every existing session",
+    "Reset ticket cannot be replayed",
+    "Authenticated password change validates current password and different new password",
+    "Password change invalidates old password and all sessions",
+    "New password works after change",
+    "Expired verified ticket cannot register",
+    "Resending code revokes previously verified ticket",
+    "Concurrent registration creates exactly one account",
+    "Concurrent login/reset cannot create a surviving old-password session",
+    "Per-phone hourly send limit enforced independently of cooldown",
+    "Network-wide send limit prevents phone rotation abuse",
+    "Existing demonstration account remains compatible"
+  ],
+  "base": "http://127.0.0.1:8083/api/v1/",
+  "testedAt": "2026-11-26T21:15:05",
+  "testPhones": [
+    "13989374208",
+    "13952734010",
+    "13925944653"
+  ]
+}

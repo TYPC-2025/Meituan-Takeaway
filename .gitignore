@@ -13,3 +13,15 @@
 .externalNativeBuild
 .cxx
 local.properties
+/server/apache-tomcat-*/
+/server/*.zip
+/server/*.log
+/backend/.local/
+/backend/target/
+
+/merchant/node_modules/
+
+# 发布签名密钥（勿提交）
+*.keystore
+*.jks
+keystore.properties

@@ -1,0 +1,21 @@
+{
+  "passed": 16,
+  "checks": [
+    "Unsupported reservation rejected",
+    "Slot list includes future slots and capacity",
+    "Past slot rejected",
+    "Last slot has exactly one winner",
+    "Reservation snapshots and inventory held",
+    "Full slot flagged in preview",
+    "Full slot cannot create second order",
+    "Payment waits for preparation time",
+    "Merchant cannot prepare early",
+    "Paid reservation cancellation releases slot once and simulates refund",
+    "Released slot can be reserved again",
+    "Unpaid cancellation releases slot",
+    "Unpaid timeout releases slot",
+    "Cancellation rejected after cutoff",
+    "Scheduled activation enters merchant queue",
+    "After activation merchant can accept"
+  ]
+}

@@ -74,24 +74,16 @@ public class CarAdapter extends BaseAdapter {
         //获取position对应的Item的数据对象
         final FoodBean bean = getItem(position);
         if (bean != null) {
-            vh.tv_food_name.setText(bean.getFoodName());
+            vh.tv_food_name.setText(bean.displayName());
             vh.tv_food_count.setText(bean.getCount()+"");
             BigDecimal count=BigDecimal.valueOf(bean.getCount());
-            vh.tv_food_price.setText("￥" + bean.getPrice().multiply(count));
+            vh.tv_food_price.setText("￥" + com.example.order.utils.Money.format(bean.getPrice().multiply(count)));
         }
-        vh.iv_add.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                onSelectListener.onSelectAdd(position,vh.tv_food_count,vh.
-                        tv_food_price);
-            }
+        vh.iv_add.setOnClickListener(v -> {
+            if (bean != null) onSelectListener.onAdd(bean.cartKey());
         });
-        vh.iv_minus.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                onSelectListener.onSelectMis(position,vh.tv_food_count,vh.
-                        tv_food_price);
-            }
+        vh.iv_minus.setOnClickListener(v -> {
+            if (bean != null) onSelectListener.onMinus(bean.cartKey());
         });
         return convertView;
     }
@@ -100,7 +92,7 @@ public class CarAdapter extends BaseAdapter {
         public ImageView iv_add,iv_minus;
     }
     public interface OnSelectListener {
-        void onSelectAdd(int position,TextView tv_food_price,TextView tv_food_count);
-        void onSelectMis(int position,TextView tv_food_price,TextView tv_food_count);
+        void onAdd(String key);
+        void onMinus(String key);
     }
 }

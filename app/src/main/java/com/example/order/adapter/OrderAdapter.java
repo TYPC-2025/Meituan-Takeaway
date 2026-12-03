@@ -73,13 +73,14 @@ public class OrderAdapter extends BaseAdapter {
         //获取position对应的Item的数据对象
         final FoodBean bean = getItem(position);
         if (bean != null) {
-            vh.tv_food_name.setText(bean.getFoodName());
+            vh.tv_food_name.setText(bean.displayName());
             vh.tv_count.setText("x"+bean.getCount());
-            vh.tv_money.setText("￥"+bean.getPrice().multiply(BigDecimal.valueOf(
-                    bean.getCount())));
+            vh.tv_money.setText("￥"+com.example.order.utils.Money.format(bean.getPrice().multiply(BigDecimal.valueOf(
+                    bean.getCount()))));
             Glide.with(mContext)
                     .load(bean.getFoodPic())
-                    .error(R.mipmap.ic_launcher)
+                    .placeholder(R.drawable.image_placeholder)
+                    .error(R.drawable.image_error).centerCrop()
                     .into(vh.iv_food_pic);
         }
         return convertView;

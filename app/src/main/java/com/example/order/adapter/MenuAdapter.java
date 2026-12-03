@@ -81,10 +81,11 @@ public class MenuAdapter extends BaseAdapter {
             vh.tv_food_name.setText(bean.getFoodName());
             vh.tv_taste.setText(bean.getTaste());
             vh.tv_sale_num.setText("月售" + bean.getSaleNum());
-            vh.tv_price.setText("￥"+bean.getPrice());
+            vh.tv_price.setText("￥"+com.example.order.utils.Money.format(bean.getPrice()));
             Glide.with(mContext)
                     .load(bean.getFoodPic())
-                    .error(R.mipmap.ic_launcher)
+                    .placeholder(R.drawable.image_placeholder)
+                    .error(R.drawable.image_error).centerCrop()
                     .into(vh.iv_food_pic);
         }
         //每个Item的点击事件
@@ -100,6 +101,8 @@ public class MenuAdapter extends BaseAdapter {
 
             }
         });
+        vh.btn_add_car.setText(bean!=null&&!bean.onSale?"已下架":bean!=null&&bean.skus!=null&&!bean.skus.isEmpty()?"选规格":"加入");
+        vh.btn_add_car.setEnabled(bean!=null&&bean.onSale);
         vh.btn_add_car.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) { //加入购物车按钮的点击事件

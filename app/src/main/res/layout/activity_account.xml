@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8F6F1"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="22dp"
+        android:paddingRight="22dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="28dp">
+
+        <include layout="@layout/title_bar" />
+
+        <TextView
+            android:id="@+id/account_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textColor="#292722"
+            android:textSize="25sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/account_note"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="#857F74"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/account_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textColor="#BA4636"
+            android:textSize="16sp" />
+
+        <LinearLayout
+            android:id="@+id/auth_panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <EditText
+                android:id="@+id/et_phone"
+                style="@style/FoodInput"
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:layout_marginTop="16dp"
+                android:hint="11位手机号"
+                android:inputType="phone" />
+
+            <Button
+                android:id="@+id/btn_send"
+                style="@style/FoodSecondaryButton"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:text="获取验证码" />
+
+            <TextView
+                android:id="@+id/demo_code"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:textColor="#286432"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/et_code"
+                style="@style/FoodInput"
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:layout_marginTop="10dp"
+                android:hint="6位验证码"
+                android:inputType="number"
+                android:maxLength="6" />
+
+            <Button
+                android:id="@+id/btn_verify"
+                style="@style/FoodSecondaryButton"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:text="验证手机号" />
+
+            <Button
+                android:id="@+id/btn_reset_verify"
+                style="@style/Widget.AppCompat.Button.Borderless"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:textColor="#514C43"
+                android:text="重新验证 / 更换手机号" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/passwords_panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <EditText
+                android:id="@+id/et_old"
+                style="@style/FoodInput"
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:layout_marginTop="16dp"
+                android:hint="当前密码"
+                android:inputType="textPassword" />
+
+            <EditText
+                android:id="@+id/et_password"
+                style="@style/FoodInput"
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:layout_marginTop="10dp"
+                android:hint="新密码（8—64位，含英文字母和数字）"
+                android:inputType="textPassword" />
+
+            <EditText
+                android:id="@+id/et_confirm"
+                style="@style/FoodInput"
+                android:layout_width="match_parent"
+                android:layout_height="58dp"
+                android:layout_marginTop="10dp"
+                android:hint="再次输入新密码"
+                android:inputType="textPassword" />
+
+            <Button
+                android:id="@+id/btn_finish"
+                style="@style/FoodPrimaryButton"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="16dp"
+                android:text="完成注册" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

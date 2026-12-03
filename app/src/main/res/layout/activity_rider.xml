@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8F6F1"
+    android:orientation="vertical"
+    android:paddingLeft="24dp"
+    android:paddingRight="24dp"
+    android:paddingTop="20dp"
+    android:paddingBottom="20dp">
+
+    <!-- 登录面板 -->
+    <LinearLayout
+        android:id="@+id/login_panel"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="骑手登录（独立于用户账号）"
+            android:textColor="#292722"
+            android:textSize="23sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/et_rider_account"
+            style="@style/FoodInput"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:layout_marginTop="20dp"
+            android:hint="骑手账号 rider1 / rider2" />
+
+        <EditText
+            android:id="@+id/et_rider_password"
+            style="@style/FoodInput"
+            android:layout_width="match_parent"
+            android:layout_height="58dp"
+            android:layout_marginTop="10dp"
+            android:hint="密码"
+            android:inputType="textPassword" />
+
+        <Button
+            android:id="@+id/btn_rider_login"
+            style="@style/FoodPrimaryButton"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="16dp"
+            android:text="登录骑手端" />
+
+        <Button
+            android:id="@+id/btn_rider_back"
+            style="@style/FoodSecondaryButton"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="10dp"
+            android:text="返回用户登录" />
+    </LinearLayout>
+
+    <!-- 工作台面板 -->
+    <LinearLayout
+        android:id="@+id/workspace_panel"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/rider_message"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#292722"
+            android:textSize="19sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/rider_location"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textColor="#857F74"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/btn_toggle_online"
+            style="@style/FoodSecondaryButton"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="14dp"
+            android:text="上线 / 下线" />
+
+        <Button
+            android:id="@+id/btn_start_location"
+            style="@style/FoodSecondaryButton"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="10dp"
+            android:text="开启持续定位（需授权）" />
+
+        <Button
+            android:id="@+id/btn_stop_location"
+            style="@style/FoodSecondaryButton"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="10dp"
+            android:text="停止持续定位" />
+
+        <Button
+            android:id="@+id/btn_toggle_history"
+            style="@style/FoodSecondaryButton"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="10dp"
+            android:text="切换当前 / 历史任务" />
+
+        <Button
+            android:id="@+id/btn_reload"
+            style="@style/FoodSecondaryButton"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="10dp"
+            android:text="刷新配送任务" />
+
+        <Button
+            android:id="@+id/btn_logout"
+            style="@style/FoodDangerButton"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="10dp"
+            android:text="退出骑手账号" />
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:id="@+id/rider_task_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </ScrollView>
+    </LinearLayout>
+</LinearLayout>

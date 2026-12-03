@@ -6,6 +6,11 @@ import java.util.List;
 
 public class ShopBean implements Serializable {
     private static final long serialVersionUID = 1L; //序列化时保持ShopBean类版本的兼容性
+    public String operatingStatus="营业中",businessHours="全天";
+    public boolean supportsReservation;
+    private String bannerPic;
+    public String getBannerPic() { return bannerPic; }
+    public void setBannerPic(String bannerPic) { this.bannerPic = bannerPic; }
     private int id;                            //店铺Id
     private String shopName;                 //店铺名称
     private int saleNum;                      //月售数量

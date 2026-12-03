@@ -77,13 +77,14 @@ public class ShopAdapter extends BaseAdapter {
         if (bean != null) {
             vh.tv_shop_name.setText(bean.getShopName());
             vh.tv_sale_num.setText("月售" + bean.getSaleNum());
-            vh.tv_cost.setText("起送￥" + bean.getOfferPrice() + "|配送￥" +
+            vh.tv_cost.setText("起送 ￥" + bean.getOfferPrice() + "  ·  配送 ￥" +
                     bean.getDistributionCost());
-            vh.tv_time.setText(bean.getTime());
+            vh.tv_time.setText(bean.getTime()+" · "+bean.operatingStatus);
             vh.tv_welfare.setText(bean.getWelfare());
             Glide.with(mContext)
                     .load(bean.getShopPic())
-                    .error(R.mipmap.ic_launcher)
+                    .placeholder(R.drawable.image_placeholder)
+                    .error(R.drawable.image_error).centerCrop()
                     .into(vh.iv_shop_pic);
         }
         //每个Item的点击事件

@@ -1,0 +1,10 @@
+{
+  "passed": 2,
+  "checks": [
+    "Native registration, login, mismatched-password validation and authenticated password change",
+    "Native forgotten-password flow including real 60-second resend cooldown"
+  ],
+  "backend": "http://127.0.0.1:8083/api/v1/",
+  "device": "emulator-5556",
+  "execution": "Each test verified independently with OK (1 test)."
+}

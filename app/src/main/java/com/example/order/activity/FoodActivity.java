@@ -40,12 +40,13 @@ public class FoodActivity extends AppCompatActivity {
      */
     private void setData() {
         if (bean == null) return;
-        tv_food_name.setText(bean.getFoodName());
+        tv_food_name.setText(bean.displayName());
         tv_sale_num.setText("月售" + bean.getSaleNum());
-        tv_price.setText("￥" + bean.getPrice());
+        tv_price.setText("￥" + com.example.order.utils.Money.format(bean.getPrice()));
         Glide.with(this)
                 .load(bean.getFoodPic())
-                .error(R.mipmap.ic_launcher)
+                .placeholder(R.drawable.image_placeholder)
+                    .error(R.drawable.image_error).centerCrop()
                 .into(iv_food_pic);
     }
 }

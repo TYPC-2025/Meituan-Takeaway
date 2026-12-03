@@ -5,6 +5,8 @@
     android:layout_height="match_parent"
     android:background="@android:color/white"
     android:orientation="vertical">
-    <include layout="@layout/order_head"/>
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginBottom="110dp" android:fillViewport="true" android:clipToPadding="false">
+        <include layout="@layout/order_head"/>
+    </ScrollView>
     <include layout="@layout/payment" />
 </FrameLayout>

@@ -1,102 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/type_gray"
-    android:orientation="vertical">
-    <include layout="@layout/title_bar" />
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_marginTop="15dp"
-        android:background="@android:color/white">
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="10dp"
-            android:text="收货地址："
-            android:textColor="@color/color_gray"
-            android:textSize="16sp" />
-        <EditText
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@android:color/white"
-            android:textColor="@android:color/black"
-            android:textSize="16sp" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_marginTop="15dp"
-        android:background="@android:color/white">
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginLeft="10dp"
-            android:text="联系电话："
-            android:textColor="@color/color_gray"
-            android:textSize="16sp" />
-        <EditText
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@android:color/white"
-            android:textColor="@android:color/black"
-            android:textSize="16sp" />
-    </LinearLayout>
-
-    <ListView
-        android:id="@+id/lv_order"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:background="@android:color/white" />
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/type_gray" />
-    <RelativeLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:background="@android:color/white">
-        <TextView
-            android:id="@+id/tv_cost"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentRight="true"
-            android:padding="10dp"
-            android:textColor="@color/price_red"
-            android:textSize="16sp"
-            android:textStyle="bold" />
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:layout_toLeftOf="@id/tv_cost"
-            android:padding="10dp"
-            android:text="小计"
-            android:textColor="@android:color/black"
-            android:textSize="14sp" />
-        <TextView
-            android:id="@+id/tv_distribution_cost"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentRight="true"
-            android:layout_below="@id/tv_cost"
-            android:padding="10dp"
-            android:textColor="@android:color/black"
-            android:textSize="14sp"
-            android:textStyle="bold" />
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/tv_cost"
-            android:layout_toLeftOf="@id/tv_distribution_cost"
-            android:padding="10dp"
-            android:text="配送费"
-            android:textColor="@android:color/black"
-            android:textSize="14sp" />
-    </RelativeLayout>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="#F8F6F1" android:orientation="vertical" android:paddingBottom="20dp">
+ <include layout="@layout/title_bar" />
+ <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="12dp" android:padding="16dp" android:background="@drawable/ui_card" android:orientation="vertical">
+  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="收货信息" android:textColor="#292722" android:textStyle="bold" android:textSize="18sp" />
+  <Button android:id="@+id/choose_address" style="@style/FoodSecondaryButton" android:layout_width="match_parent" android:layout_height="48dp" android:text="选择 / 管理收货地址" />
+  <TextView android:id="@+id/selected_contact" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#514A3E" android:text="未选择地址，请从地址簿选择" />
+  <EditText android:id="@+id/et_address" style="@style/FoodInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:layout_marginTop="8dp" android:hint="详细收货地址" android:inputType="textPostalAddress" />
+  <EditText android:id="@+id/et_phone" style="@style/FoodInput" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp" android:hint="11位手机号" android:inputType="phone" />
+ </LinearLayout>
+ <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:layout_marginRight="12dp" android:padding="16dp" android:background="@drawable/ui_card" android:orientation="vertical">
+  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="配送时间" android:textColor="#292722" android:textStyle="bold" android:textSize="18sp" />
+  <TextView android:id="@+id/reservation_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="正在查询预约时间…" android:textColor="#817B71" android:paddingTop="8dp" />
+  <Button android:id="@+id/choose_delivery_time" style="@style/FoodSecondaryButton" android:layout_width="match_parent" android:layout_height="48dp" android:text="立即送达 · 选择配送时间" />
+  <Spinner android:id="@+id/reservation_slots" android:layout_width="match_parent" android:layout_height="48dp" android:visibility="gone" android:contentDescription="选择配送时间" />
+  <Button android:id="@+id/refresh_reservation_slots" style="@style/FoodSecondaryButton" android:layout_width="match_parent" android:layout_height="48dp" android:text="刷新预约时段" />
+ </LinearLayout>
+ <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_margin="12dp" android:padding="16dp" android:background="@drawable/ui_card" android:orientation="vertical">
+  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="商品信息" android:textColor="#292722" android:textStyle="bold" android:textSize="18sp" />
+  <com.example.order.views.ShopListView android:id="@+id/lv_order" android:layout_width="match_parent" android:layout_height="wrap_content" android:divider="@android:color/transparent" />
+  <com.example.order.views.FlowLayout android:id="@+id/remark_tags" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" />
+  <EditText android:id="@+id/et_remark" style="@style/FoodInput" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp" android:hint="订单备注（选填，最多300字）" android:maxLength="300" />
+ </LinearLayout>
+ <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:layout_marginRight="12dp" android:padding="16dp" android:background="@drawable/ui_card" android:orientation="vertical">
+  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="费用明细" android:textColor="#292722" android:textStyle="bold" android:textSize="18sp" />
+  <TextView android:id="@+id/checkout_breakdown" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textColor="#514A3E" android:text="点击底部获取服务端报价，确认包装费、配送费及优惠后下单" />
+  <TextView android:id="@+id/quote_countdown" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="6dp" android:textColor="#BA4636" android:textSize="13sp" android:visibility="gone" />
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingTop="8dp"><TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="商品小计" /><TextView android:id="@+id/tv_cost" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#292722" /></LinearLayout>
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingTop="8dp"><TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="配送费" /><TextView android:id="@+id/tv_distribution_cost" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#292722" /></LinearLayout>
+  <TextView android:id="@+id/tv_coupon" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingTop="10dp" android:textColor="#A77B00" android:text="优惠券：未使用" android:clickable="true" android:focusable="true" />
+ </LinearLayout>
 </LinearLayout>

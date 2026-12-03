@@ -1,50 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@android:color/white"
-    android:orientation="vertical"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
-    <include layout="@layout/title_bar" />
-
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="#FFD700"
-        android:scrollbars="none">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="vertical">
-
-            <androidx.cardview.widget.CardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="10sp"
-                android:layout_marginTop="10sp"
-                app:cardCornerRadius="20sp"
-                app:cardElevation="2dp">
-
-                <ImageView
-                    android:id="@+id/iv_img"
-                    android:layout_width="match_parent"
-                    android:layout_height="180dp"
-                    android:scaleType="fitXY"
-                    android:src="@drawable/banner" />
-
-            </androidx.cardview.widget.CardView>
-
-            <com.example.order.views.ShopListView
-                android:id="@+id/slv_list"
-                android:layout_width="fill_parent"
-                android:layout_height="fill_parent"
-                android:layout_marginLeft="8dp"
-                android:layout_marginTop="8dp"
-                android:layout_marginRight="8dp"
-                android:dividerHeight="8dp"
-                android:scrollbars="none" />
-        </LinearLayout>
-    </ScrollView>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="#F8F6F1">
+ <LinearLayout android:id="@+id/home_header" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingLeft="20dp" android:paddingRight="20dp" android:paddingTop="13dp" android:paddingBottom="10dp" android:orientation="vertical" android:background="#F8F6F1">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:gravity="center_vertical" android:orientation="horizontal">
+   <LinearLayout android:id="@+id/home_address" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:clickable="true" android:focusable="true" android:contentDescription="选择收货地址">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="配送至" android:textColor="#8C857A" android:textSize="11sp" />
+    <TextView android:id="@+id/address_label" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="选择收货地址  ⌄" android:textColor="#292722" android:textStyle="bold" android:singleLine="true" android:ellipsize="end" android:textSize="17sp" />
+   </LinearLayout>
+   <TextView android:id="@+id/open_profile" android:layout_width="48dp" android:layout_height="48dp" android:gravity="center" android:text="我的" android:textColor="#514A3E" android:textStyle="bold" android:background="@drawable/ui_soft" android:clickable="true" android:focusable="true" android:contentDescription="打开个人中心" />
+  </LinearLayout>
+  <LinearLayout android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="10dp" android:background="@drawable/ui_input" android:gravity="center_vertical" android:orientation="horizontal">
+   <EditText android:id="@+id/search_shops" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:background="@android:color/transparent" android:paddingLeft="16dp" android:hint="⌕  搜索店铺或菜品" android:singleLine="true" android:imeOptions="actionSearch" android:textColor="#272522" android:textColorHint="#928D83" android:textSize="16sp" />
+   <TextView android:id="@+id/clear_search" android:layout_width="48dp" android:layout_height="48dp" android:gravity="center" android:text="×" android:textSize="22sp" android:textColor="#817B71" android:visibility="gone" android:clickable="true" android:focusable="true" android:contentDescription="清空搜索" />
+  </LinearLayout>
+  <HorizontalScrollView android:id="@+id/history_scroll" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:scrollbars="none" android:visibility="gone">
+   <com.example.order.views.FlowLayout android:id="@+id/history_tags" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+  </HorizontalScrollView>
+ </LinearLayout>
+ <LinearLayout android:id="@+id/home_content" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingLeft="20dp" android:paddingRight="20dp" android:orientation="vertical">
+   <TextView android:id="@+id/load_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#857F74" android:textSize="12sp" android:accessibilityLiveRegion="polite" android:text="正在加载服务器数据…" />
+   <ProgressBar android:id="@+id/load_progress" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="3dp" android:indeterminate="true" />
+   <LinearLayout android:id="@+id/network_actions" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:visibility="gone">
+    <Button android:id="@+id/retry_button" style="@style/FoodSecondaryButton" android:layout_width="wrap_content" android:layout_height="48dp" android:text="重试" />
+    <Button android:id="@+id/offline_button" style="@style/Widget.AppCompat.Button.Borderless" android:layout_width="wrap_content" android:layout_height="48dp" android:text="离线演示" android:textColor="#786B4A" />
+   </LinearLayout>
+  </LinearLayout>
+  <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true" android:scrollbars="none">
+   <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingLeft="16dp" android:paddingRight="16dp" android:paddingBottom="20dp">
+    <androidx.cardview.widget.CardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" app:cardCornerRadius="18dp" app:cardElevation="0dp">
+     <FrameLayout android:id="@+id/banner_container" android:layout_width="match_parent" android:layout_height="140dp"><androidx.viewpager2.widget.ViewPager2 android:id="@+id/banner_pager" android:layout_width="match_parent" android:layout_height="match_parent"/><LinearLayout android:id="@+id/banner_dots" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="8dp" android:orientation="horizontal"/></FrameLayout>
+    </androidx.cardview.widget.CardView>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="23dp" android:layout_marginBottom="8dp" android:gravity="center_vertical" android:orientation="horizontal">
+     <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical"><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="附近好店" android:textColor="#292722" android:textSize="21sp" android:textStyle="bold"/><TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="今天想吃点什么？" android:textColor="#989085" android:textSize="12sp" android:layout_marginTop="3dp"/></LinearLayout>
+     <Spinner android:id="@+id/shop_sort" android:layout_width="145dp" android:layout_height="48dp" android:contentDescription="店铺排序" />
+    </LinearLayout>
+    <com.example.order.views.FlowLayout android:id="@+id/category_tags" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" />
+    <TextView android:id="@+id/search_empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:padding="30dp" android:text="🍜 没有找到相关店铺，换个关键词试试" android:textColor="#857F74" android:visibility="gone" />
+    <com.example.order.views.ShopListView android:id="@+id/slv_list" android:layout_width="match_parent" android:layout_height="wrap_content" android:divider="@android:color/transparent" android:dividerHeight="10dp" android:scrollbars="none" />
+   </LinearLayout>
+  </ScrollView>
+ </LinearLayout>
+ <LinearLayout android:id="@+id/profile_content" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:padding="20dp" android:orientation="vertical" android:visibility="gone">
+  <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="我的" android:textColor="#292722" android:textStyle="bold" android:textSize="26sp" />
+  <TextView android:id="@+id/profile_account" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="账号" android:textColor="#857F74" />
+  <TextView android:id="@+id/profile_detail" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="#514A3E" />
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="22dp" android:padding="12dp" android:background="@drawable/ui_card">
+   <Button android:id="@+id/btn_profile" style="@style/FoodSecondaryButton" android:layout_width="match_parent" android:layout_height="52dp" android:text="编辑个人资料" />
+   <Button android:id="@+id/btn_change_phone" style="@style/FoodSecondaryButton" android:layout_width="match_parent" android:layout_height="52dp" android:text="换绑手机号" />
+   <Button android:id="@+id/change_password" style="@style/FoodSecondaryButton" android:layout_width="match_parent" android:layout_height="52dp" android:text="修改密码" />
+   <Button android:id="@+id/profile_refresh" style="@style/Widget.AppCompat.Button.Borderless" android:layout_width="match_parent" android:layout_height="52dp" android:text="刷新服务器数据" android:textColor="#514C43" />
+   <Button android:id="@+id/profile_offline" style="@style/Widget.AppCompat.Button.Borderless" android:layout_width="match_parent" android:layout_height="52dp" android:text="切换离线演示" android:textColor="#514C43" />
+   <Button android:id="@+id/logout" style="@style/FoodDangerButton" android:layout_width="match_parent" android:layout_height="52dp" android:text="退出登录" />
+  </LinearLayout>
+  <TextView android:id="@+id/profile_mode" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:textColor="#857F74" android:textSize="12sp" />
+ </LinearLayout>
+ <LinearLayout android:layout_width="match_parent" android:layout_height="64dp" android:orientation="horizontal" android:background="#FFFFFF" android:elevation="8dp">
+  <TextView android:id="@+id/nav_home" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:gravity="center" android:text="⌂
+首页" android:textColor="#A77B00" android:textStyle="bold" android:clickable="true" android:focusable="true" android:contentDescription="首页" />
+  <TextView android:id="@+id/my_orders" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:gravity="center" android:text="▤
+订单" android:textColor="#817C73" android:clickable="true" android:focusable="true" android:contentDescription="我的订单" />
+  <TextView android:id="@+id/nav_profile" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:gravity="center" android:text="♙
+我的" android:textColor="#817C73" android:clickable="true" android:focusable="true" android:contentDescription="我的" />
+ </LinearLayout>
 </LinearLayout>

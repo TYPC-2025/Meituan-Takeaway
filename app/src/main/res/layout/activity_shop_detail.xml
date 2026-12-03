@@ -7,7 +7,7 @@
         android:id="@+id/ll_intro"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/yellow2_color"
+        android:background="#F8F6F1"
         android:orientation="vertical">
         <include layout="@layout/title_bar" />
         <LinearLayout
@@ -21,7 +21,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:padding="10dp"
-                android:text="菜单"
+                android:text="全部菜品"
                 android:textColor="@android:color/black"
                 android:textSize="16sp" />
             <View
@@ -38,13 +38,41 @@
         android:layout_height="match_parent"
         android:layout_marginTop="220dp">
 
+        <LinearLayout
+            android:id="@+id/filter_panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#F8F6F1"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:paddingTop="8dp">
+            <EditText
+                android:id="@+id/et_search_food"
+                style="@style/FoodInput"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:hint="搜索店铺内菜品"
+                android:singleLine="true"
+                android:imeOptions="actionSearch"
+                android:textColor="#272522"
+                android:textColorHint="#928D83"
+                android:textSize="14sp" />
+            <com.example.order.views.FlowLayout
+                android:id="@+id/category_tags_detail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+
         <ListView
             android:id="@+id/lv_list"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_alignParentBottom="true"
+            android:layout_marginTop="108dp"
             android:layout_marginBottom="50dp"
-            android:background="@drawable/shape_corner"/>
+            android:divider="@android:color/transparent" android:dividerHeight="0dp" android:background="#F8F6F1"/>
 
         <include layout="@layout/car_list" />
 
